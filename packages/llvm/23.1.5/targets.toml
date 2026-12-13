@@ -1,6 +1,6 @@
 version = "23.1.5"
 license = "Apache-2.0"
-dependencies = []
+dependencies = ["libffi", "libedit", "xz", "zstd"]
 build_dependencies = ["cmake@>3.20.0"]
 
 [source]
@@ -8,6 +8,10 @@ url = "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.5/llv
 checksum = "fb50b1eac93ddeb3aa8dab4cfe324dff74f4a9c2bdee6160c9e36188f8d06a6e"
 size = 179220264
 
-[targets.unix]
+[targets.mac]
+
+[targets.linux]
+dependencies = ["zlib-ng-compat"]
 
 [targets.windows]
+dependencies = ["zlib-ng-compat"]

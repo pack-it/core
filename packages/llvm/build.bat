@@ -1,4 +1,4 @@
-cmake -S llvm -B build -DCMAKE_INSTALL_PREFIX="%PACKIT_PACKAGE_PATH%" -DCMAKE_BUILD_TYPE=Release
+cmake -S llvm -B build -DCMAKE_INSTALL_PREFIX="%PACKIT_PACKAGE_PATH%" -DCMAKE_BUILD_TYPE=Release -DLLVM_ENABLE_RPMALLOC=ON
 if ERRORLEVEL 1 exit /b %ERRORLEVEL%
 
 cmake --build build --config Release
