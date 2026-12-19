@@ -11,6 +11,7 @@ supported_packages = [
     "cmake",
     "expat",
     "gettext",
+    "go",
     "htop",
     "icu4c",
     "jq",
