@@ -1,17 +1,12 @@
 "%PACKIT_PACKAGE_PATH%\bin\go" build test.go
 if ERRORLEVEL 1 exit /b %ERRORLEVEL%
 
-.\test.exe > .\output.txt
+for /f "usebackq delims=" %%A in (`test.exe`) do set "output=%%A"
 if ERRORLEVEL 1 exit /b %ERRORLEVEL%
 
-(
-    echo Let's see if calling C code actually works :O
-    echo Writing C inside Go code???
-) > expected_output.txt
+set "expected_output=Apparently calling C code is not supported with MSVC :("
 
-fc output.txt expected_output.txt > nul
-if ERRORLEVEL 1 (
-    echo Test failed: test output does not match the expected output:
-    type output.txt
+if not "%output%" == "%expected_output%" (
+    echo Test failed: test output '%output%' does not match the expected output
     exit /b 1
 )

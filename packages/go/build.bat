@@ -1,11 +1,11 @@
 REM Configure bootstrap directory
-set GOROOT_BOOTSTRAP="%PACKIT_BUILD_DIR_PATH%\asset_%PACKIT_ARGS_BOOTSTRAP%\go"
+set "GOROOT_BOOTSTRAP=%PACKIT_BUILD_DIR_PATH%\asset_%PACKIT_ARGS_BOOTSTRAP%\go"
 
 REM Build go
 cd src
-.\make.bat -v
+call make.bat -v
 
-if "%PACKIT_EXECUTE_BUILD_TEST%"=="1" .\run.bat --no-rebuild -v
+if "%PACKIT_EXECUTE_BUILD_TEST%"=="1" call run.bat --no-rebuild -v
 
 REM Install go
 cd ..
@@ -21,8 +21,8 @@ xcopy "src\*" "%PACKIT_PACKAGE_PATH%\lib\go\src\" /E /I
 copy /y VERSION "%PACKIT_PACKAGE_PATH%\lib\go\VERSION"
 copy /y go.env "%PACKIT_PACKAGE_PATH%\lib\go\go.env"
 
-mklink "%PACKIT_PACKAGE_PATH%\bin\go" "%PACKIT_PACKAGE_PATH%\lib\go\bin\go"
-mklink "%PACKIT_PACKAGE_PATH%\bin\gofmt" "%PACKIT_PACKAGE_PATH%\lib\go\bin\gofmt"
+mklink "%PACKIT_PACKAGE_PATH%\bin\go.exe" "%PACKIT_PACKAGE_PATH%\lib\go\bin\go.exe"
+mklink "%PACKIT_PACKAGE_PATH%\bin\gofmt.exe" "%PACKIT_PACKAGE_PATH%\lib\go\bin\gofmt.exe"
 
 REM Remove unnecessary files
 rmdir /s /q "%PACKIT_PACKAGE_PATH%\lib\go\src\debug\elf\testdata"
