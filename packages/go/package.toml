@@ -5,3 +5,4 @@ versions = ["1.27.5"]
 
 [supported_versions]
 unix = "1.27.5"
+windows = "1.27.5"

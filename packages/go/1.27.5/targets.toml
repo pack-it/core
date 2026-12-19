@@ -30,6 +30,16 @@ url = "https://go.dev/dl/go1.24.13.linux-arm64.tar.gz"
 checksum = "74d97be1cc3a474129590c67ebf748a96e72d9f3a2b6fef3ed3275de591d49b3"
 size = 74955536
 
+[assets.bootstrap-windows-amd64]
+url = "https://go.dev/dl/go1.24.13.windows-amd64.zip"
+checksum = "40b16bc8f00540a2cb02dff4de72b73e966fdd8d65f95e33d8e4080b48a2459a"
+size = 87295983
+
+[assets.bootstrap-windows-arm64]
+url = "https://go.dev/dl/go1.24.13.windows-arm64.zip"
+checksum = "e2c4e1b0c083965adecb893b97145f89bb8e39b3d745c6499fa1f8aa44bc065f"
+size = 82927153
+
 # Target configurations
 [targets.x86_64-apple-darwin]
 assets = ["bootstrap-darwin-amd64"]
@@ -54,3 +64,11 @@ script_args = { bootstrap = "bootstrap-linux-arm64" }
 [targets.x86_64-unknown-linux-musl]
 assets = ["bootstrap-linux-arm64"]
 script_args = { bootstrap = "bootstrap-linux-arm64" }
+
+[targets.x86_64-pc-windows-msvc]
+assets = ["bootstrap-windows-amd64"]
+script_args = { bootstrap = "bootstrap-windows-amd64" }
+
+[targets.aarch64-pc-windows-msvc]
+assets = ["bootstrap-windows-arm64"]
+script_args = { bootstrap = "bootstrap-windows-arm64" }

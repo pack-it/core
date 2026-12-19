@@ -7,7 +7,7 @@ export GOROOT_BOOTSTRAP="$PACKIT_BUILD_DIR_PATH/asset_$PACKIT_ARGS_BOOTSTRAP/go"
 cd src
 ./make.bash -v
 
-[ "${PACKIT_EXECUTE_BUILD_TEST}" = "1" ] && ./run.bash --no-rebuild -v
+[ "$PACKIT_EXECUTE_BUILD_TEST" = "1" ] && ./run.bash --no-rebuild -v
 
 # Install go
 cd ..
