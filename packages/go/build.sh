@@ -20,3 +20,18 @@ cp go.env "$PACKIT_PACKAGE_PATH/lib/go/go.env"
 
 ln -s ../lib/go/bin/go "$PACKIT_PACKAGE_PATH/bin/go"
 ln -s ../lib/go/bin/gofmt "$PACKIT_PACKAGE_PATH/bin/gofmt"
+
+# Remove unnecessary files
+rm -r "$PACKIT_PACKAGE_PATH/lib/go/src/debug/elf/testdata"
+rm -r "$PACKIT_PACKAGE_PATH/lib/go/src/debug/dwarf/testdata"
+rm -r "$PACKIT_PACKAGE_PATH/lib/go/src/debug/pe/testdata"
+rm -r "$PACKIT_PACKAGE_PATH/lib/go/src/runtime/pprof/testdata"
+rm "$PACKIT_PACKAGE_PATH/lib/go/src/all.bat"
+rm "$PACKIT_PACKAGE_PATH/lib/go/src/all.rc"
+rm "$PACKIT_PACKAGE_PATH/lib/go/src/clean.bat"
+rm "$PACKIT_PACKAGE_PATH/lib/go/src/clean.rc"
+rm "$PACKIT_PACKAGE_PATH/lib/go/src/make.bat"
+rm "$PACKIT_PACKAGE_PATH/lib/go/src/make.rc"
+rm "$PACKIT_PACKAGE_PATH/lib/go/src/race.bat"
+rm "$PACKIT_PACKAGE_PATH/lib/go/src/run.bat"
+rm "$PACKIT_PACKAGE_PATH/lib/go/src/run.rc"
