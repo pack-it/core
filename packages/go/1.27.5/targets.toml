@@ -1,0 +1,80 @@
+version = "1.27.5"
+license = "BSD-3-Clause"
+dependencies = []
+build_dependencies = []
+external_test_files = ["test.go"]
+
+[source]
+url = "https://go.dev/dl/go1.27.5.src.tar.gz"
+checksum = "72b8bac669666b1a72706f0703babf8936f316183afd4cdc479adb2a59b34779"
+size = 35216288
+
+# Get bootstrap files for the different targets
+[assets.bootstrap-darwin-amd64]
+url = "https://go.dev/dl/go1.24.13.darwin-amd64.tar.gz"
+checksum = "6cc6549b06725220b342b740497ffd24e0ebdcef75781a77931ca199f46ad781"
+size = 80145725
+
+[assets.bootstrap-darwin-arm64]
+url = "https://go.dev/dl/go1.24.13.darwin-arm64.tar.gz"
+checksum = "f282d882c3353485e2fc6c634606d85caf36e855167d59b996dbeae19fa7629a"
+size = 76442495
+
+[assets.bootstrap-linux-amd64]
+url = "https://go.dev/dl/go1.24.13.linux-amd64.tar.gz"
+checksum = "1fc94b57134d51669c72173ad5d49fd62afb0f1db9bf3f798fd98ee423f8d730"
+size = 78709986
+
+[assets.bootstrap-linux-arm64]
+url = "https://go.dev/dl/go1.24.13.linux-arm64.tar.gz"
+checksum = "74d97be1cc3a474129590c67ebf748a96e72d9f3a2b6fef3ed3275de591d49b3"
+size = 74955536
+
+[assets.bootstrap-windows-amd64]
+url = "https://go.dev/dl/go1.24.13.windows-amd64.zip"
+checksum = "40b16bc8f00540a2cb02dff4de72b73e966fdd8d65f95e33d8e4080b48a2459a"
+size = 87295983
+
+[assets.bootstrap-windows-arm64]
+url = "https://go.dev/dl/go1.24.13.windows-arm64.zip"
+checksum = "e2c4e1b0c083965adecb893b97145f89bb8e39b3d745c6499fa1f8aa44bc065f"
+size = 82927153
+
+# Target configurations
+[targets.x86_64-apple-darwin]
+external_test_files = ["test_cgo.go"]
+assets = ["bootstrap-darwin-amd64"]
+script_args = { bootstrap = "bootstrap-darwin-amd64" }
+
+[targets.aarch64-apple-darwin]
+external_test_files = ["test_cgo.go"]
+assets = ["bootstrap-darwin-arm64"]
+script_args = { bootstrap = "bootstrap-darwin-arm64" }
+
+[targets.aarch64-unknown-linux-gnu]
+external_test_files = ["test_cgo.go"]
+assets = ["bootstrap-linux-amd64"]
+script_args = { bootstrap = "bootstrap-linux-amd64" }
+
+[targets.aarch64-unknown-linux-musl]
+external_test_files = ["test_cgo.go"]
+assets = ["bootstrap-linux-amd64"]
+script_args = { bootstrap = "bootstrap-linux-amd64" }
+
+[targets.x86_64-unknown-linux-gnu]
+external_test_files = ["test_cgo.go"]
+assets = ["bootstrap-linux-arm64"]
+script_args = { bootstrap = "bootstrap-linux-arm64" }
+
+[targets.x86_64-unknown-linux-musl]
+external_test_files = ["test_cgo.go"]
+assets = ["bootstrap-linux-arm64"]
+script_args = { bootstrap = "bootstrap-linux-arm64" }
+
+[targets.x86_64-pc-windows-msvc]
+assets = ["bootstrap-windows-amd64"]
+script_args = { bootstrap = "bootstrap-windows-amd64" }
+
+[targets.aarch64-pc-windows-msvc]
+assets = ["bootstrap-windows-arm64"]
+script_args = { bootstrap = "bootstrap-windows-arm64" }
