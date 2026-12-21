@@ -42,32 +42,32 @@ size = 82927153
 
 # Target configurations
 [targets.x86_64-apple-darwin]
-external_test_files = ["cgo_test.go"]
+external_test_files = ["test_cgo.go"]
 assets = ["bootstrap-darwin-amd64"]
 script_args = { bootstrap = "bootstrap-darwin-amd64" }
 
 [targets.aarch64-apple-darwin]
-external_test_files = ["cgo_test.go"]
+external_test_files = ["test_cgo.go"]
 assets = ["bootstrap-darwin-arm64"]
 script_args = { bootstrap = "bootstrap-darwin-arm64" }
 
 [targets.aarch64-unknown-linux-gnu]
-external_test_files = ["cgo_test.go"]
+external_test_files = ["test_cgo.go"]
 assets = ["bootstrap-linux-amd64"]
 script_args = { bootstrap = "bootstrap-linux-amd64" }
 
 [targets.aarch64-unknown-linux-musl]
-external_test_files = ["cgo_test.go"]
+external_test_files = ["test_cgo.go"]
 assets = ["bootstrap-linux-amd64"]
 script_args = { bootstrap = "bootstrap-linux-amd64" }
 
 [targets.x86_64-unknown-linux-gnu]
-external_test_files = ["cgo_test.go"]
+external_test_files = ["test_cgo.go"]
 assets = ["bootstrap-linux-arm64"]
 script_args = { bootstrap = "bootstrap-linux-arm64" }
 
 [targets.x86_64-unknown-linux-musl]
-external_test_files = ["cgo_test.go"]
+external_test_files = ["test_cgo.go"]
 assets = ["bootstrap-linux-arm64"]
 script_args = { bootstrap = "bootstrap-linux-arm64" }
 
