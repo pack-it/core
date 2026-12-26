@@ -1,0 +1,7 @@
+name = "bison"
+description = "General-purpose parser generator, compatible with Yacc"
+homepage = "https://www.gnu.org/software/bison/"
+versions = ["3.8.2"]
+
+[supported_versions]
+unix = "3.8.2"
