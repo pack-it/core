@@ -3,6 +3,7 @@ supported_packages = [
     "attr",
     "autoconf",
     "automake",
+    "bison",
     "brotli",
     "bzip2",
     "c-ares",
