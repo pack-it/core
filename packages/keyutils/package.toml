@@ -1,0 +1,7 @@
+name = "keyutils"
+description = "Linux key management utilities"
+homepage = "https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git/"
+versions = ["1.6.3"]
+
+[supported_versions]
+linux = "1.6.3"
