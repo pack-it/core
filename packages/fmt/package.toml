@@ -1,0 +1,8 @@
+name = "fmt"
+description = "An open-source formatting library providing a fast and safe alternative to C stdio and C++ iostreams"
+homepage = "https://fmt.dev"
+versions = ["12.2.1"]
+
+[supported_versions]
+unix = "12.2.1"
+windows = "12.2.1"
