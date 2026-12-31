@@ -11,6 +11,7 @@ supported_packages = [
     "calc",
     "cmake",
     "expat",
+    "fmt",
     "gettext",
     "htop",
     "icu4c",
