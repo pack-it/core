@@ -10,16 +10,3 @@ if ERRORLEVEL 1 exit /b %ERRORLEVEL%
 
 cmake --install build-static --config Release
 if ERRORLEVEL 1 exit /b %ERRORLEVEL%
-
-@REM REM Build shared
-@REM cmake -S . -B build -DCMAKE_INSTALL_PREFIX="%PACKIT_PACKAGE_PATH%" -DCMAKE_BUILD_TYPE=Release
-@REM if ERRORLEVEL 1 exit /b %ERRORLEVEL%
-
-@REM cmake --build build --config Release --parallel %PACKIT_BUILD_JOBS_COUNT%
-@REM if ERRORLEVEL 1 exit /b %ERRORLEVEL%
-
-@REM if "%PACKIT_EXECUTE_BUILD_TEST%"=="1" ctest -C Release --parallel %PACKIT_BUILD_JOBS_COUNT%
-@REM if ERRORLEVEL 1 exit /b %ERRORLEVEL%
-
-@REM cmake --install build --config Release
-@REM if ERRORLEVEL 1 exit /b %ERRORLEVEL%
