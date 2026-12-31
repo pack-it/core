@@ -1,0 +1,17 @@
+version = "1.6.3"
+license = { all = ["GPL-2.0-or-later", "LGPL-2.0-or-later"] }
+dependencies = []
+build_dependencies = []
+use_postinstall = true
+postinstall_notice = """
+Keyutils expects to find the config in '/etc', you might need to create the following symlinks:
+- /etc/request-key.conf -> /opt/packit/etc/request-key.conf
+- /etc/request-key.conf.d -> /opt/packit/etc/request-key.conf.d
+- /etc/keyutils -> /opt/packit/etc/keyutils"""
+
+[source]
+url = "https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git/snapshot/keyutils-1.6.3.tar.gz"
+checksum = "a61d5706136ae4c05bd48f86186bcfdbd88dd8bd5107e3e195c924cfc1b39bb4"
+size = 137022
+
+[targets.linux]
