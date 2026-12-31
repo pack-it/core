@@ -5,7 +5,7 @@ sed -i "s|/sbin/key|$PACKIT_PREFIX_PATH/active/keyutils/bin/key|g" request-key.c
 sed -i "s|/bin/key|$PACKIT_PREFIX_PATH/active/keyutils/bin/key|g" request-key.conf
 sed -i "s|/usr/share/keyutils|$PACKIT_PREFIX_PATH/active/keyutils/share/key|g" request-key.conf
 
-make PREFIX="$PACKIT_PACKAGE_PATH" \
+make -j $PACKIT_BUILD_JOBS_COUNT PREFIX="$PACKIT_PACKAGE_PATH" \
     BINDIR="$PACKIT_PACKAGE_PATH/bin" \
     SBINDIR="$PACKIT_PACKAGE_PATH/bin" \
     SHAREDIR="$PACKIT_PACKAGE_PATH/share/keyutils" \
@@ -14,6 +14,8 @@ make PREFIX="$PACKIT_PACKAGE_PATH" \
     LIBDIR="$PACKIT_PACKAGE_PATH/lib" \
     USRLIBDIR="$PACKIT_PACKAGE_PATH/lib" \
     ETCDIR="$PACKIT_PREFIX_PATH/etc" # Use Packit etc dir during build
+
+[ "$PACKIT_EXECUTE_BUILD_TEST" = "1" ] && make test -j $PACKIT_BUILD_JOBS_COUNT
 
 make install PREFIX="$PACKIT_PACKAGE_PATH" \
     BINDIR="$PACKIT_PACKAGE_PATH/bin" \
